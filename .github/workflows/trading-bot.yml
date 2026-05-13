@@ -1,5 +1,8 @@
 name: NEPSE Trading Bot
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 on:
   schedule:
     # Every 5 minutes during NEPSE market hours (11:00-15:00 NPT = 5:15-9:15 UTC)
@@ -22,7 +25,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 24
           cache: 'npm'
 
       - name: Install dependencies
