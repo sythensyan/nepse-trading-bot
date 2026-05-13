@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment variables (NEVER commit secrets)
+.env
+
+# Database files
+data/*.db
+data/*.db-journal
+
+# Logs
+logs/
+*.log
+
+# Reports (generated at runtime)
+reports/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Runtime
+*.pid

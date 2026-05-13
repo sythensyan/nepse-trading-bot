@@ -1,0 +1,44 @@
+{
+  "name": "nepse-trader-pro",
+  "version": "1.0.0",
+  "description": "NEPSE Trader Pro - Advanced Swing Trading Bot with AI-Powered Analysis",
+  "main": "bot/index.js",
+  "scripts": {
+    "start": "node bot/index.js",
+    "dev": "nodemon bot/index.js",
+    "test": "jest",
+    "setup-db": "node scripts/setup-database.js",
+    "setup": "bash scripts/setup.sh",
+    "start-bot": "bash scripts/start.sh"
+  },
+  "keywords": ["nepse", "trading", "bot", "swing", "stocks", "nepal", "automated"],
+  "author": "NEPSE Trader Pro Team",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "axios": "^1.6.2",
+    "cheerio": "^1.0.0-rc.12",
+    "sqlite3": "^5.1.6",
+    "technicalindicators": "^3.1.0",
+    "dotenv": "^16.3.1",
+    "node-cron": "^3.0.3",
+    "winston": "^3.11.0",
+    "moment": "^2.29.4",
+    "semver": "^7.5.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/nepse-trader-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/nepse-trader-pro/issues"
+  },
+  "homepage": "https://github.com/your-username/nepse-trader-pro#readme"
+}

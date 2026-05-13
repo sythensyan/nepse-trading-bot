@@ -1,0 +1,65 @@
+name: NEPSE Trading Bot
+
+on:
+  schedule:
+    # Every 5 minutes during NEPSE market hours (11:00-15:00 NPT = 5:15-9:15 UTC)
+    # Using 5-min intervals to stay within GitHub free tier (2000 min/month)
+    - cron: '*/5 5-9 * * 0-4'
+    # Pre-market setup at 10:55 AM NPT (5:10 UTC)
+    - cron: '10 5 * * 0-4'
+    # Post-market daily report at 3:15 PM NPT (9:30 UTC)
+    - cron: '30 9 * * 0-4'
+  workflow_dispatch:  # Allow manual triggering from GitHub UI
+
+jobs:
+  run-trading-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Create required directories
+        run: mkdir -p logs reports data
+
+      - name: Setup database
+        run: npm run setup-db
+        env:
+          DATABASE_URL: ./data/trading_bot.db
+
+      - name: Run trading bot
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          DATABASE_URL: ./data/trading_bot.db
+          NEPSE_BASE_URL: https://nepse.com.np
+          SCRAPER_INTERVAL_MINUTES: 2
+          MARKET_START_TIME: '11:00'
+          MARKET_END_TIME: '15:00'
+          TIMEZONE: Asia/Kathmandu
+          WATCHLIST_SIZE: '15'
+          RSI_PERIOD: '14'
+          EMA_PERIOD: '9'
+          VOLUME_PERIOD: '10'
+          TRAILING_STOP_PERCENT: '3'
+          STOP_LOSS_PERCENT: '4'
+          MAX_TRADE_DAYS: '14'
+          MAX_POSITIONS: '5'
+          MIN_SENTIMENT_SCORE: '0.6'
+          VOLUME_MULTIPLIER: '1.5'
+          MIN_CONFIDENCE_SCORE: '60'
+          BOT_NAME: NEPSE Trader Pro
+          LOG_LEVEL: info
+          NODE_ENV: production
+        run: |
+          timeout 300 node bot/index.js || true
+        # 5 minute timeout per run - bot does its cycle and exits
